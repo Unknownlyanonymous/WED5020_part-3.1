@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Full SEO -->
+  <title>Our Snacks – Office Bite Snacks | Biltong, Popcorn & More</title>
+  <meta name="description" content="Discover our full range of delicious snacks: Chilli Biltong, Dry Wors, Popcorn, Caramel Dust and more – all only R20!">
+  <meta name="keywords" content="biltong, dry wors, popcorn, office snacks, south africa, snacks delivery">
+  
+  <link rel="stylesheet" href="style.css">
+  <!-- Simple Lightbox CSS + JS (no external files needed) -->
+  <style>
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border: 5px solid white;
+      border-radius: 10px;
+    }
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: white;
+      font-size: 50px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .product-image {
+      cursor: zoom-in;
+      transition: transform 0.3s;
+    }
+    .product-image:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Home</a> |
+    <a href="about-us.html">About Us</a> |
+    <a href="contact.html">Contact Us</a> |
+    <a href="orderpage.html">Order Snacks</a> |
+    <a href="Review.html">Customer Reviews</a>
+  </nav>
+
+  <header>
+    <h1>Our Delicious Snacks – Only R20 Each!</h1>
+  </header>
+
+  <section class="product-grid">
+    <!-- 1. Chilli & BBQ Biltong -->
+    <li>
+      <strong>Biltong (Chilli & BBQ)</strong>
+      <picture>
+        <source media="(min-width: 1024px)" srcset="images/Biltong-large.jpg">
+        <source media="(min-width: 768px)" srcset="images/Biltong-medium.jpg">
+        <img src="images/biltong png.png" alt="View Image" class="product-image">
+      </picture>
+      <span class="product-info">Biltong – R20</span>
+    </li>
+
+    <!-- 2. Popcorn -->
+    <li>
+      <strong>Popcorn</strong>
+      <picture>
+        <source media="(min-width: 1024px)" srcset="images/Popcorn-large.jpg">
+        <source media="(min-width: 768px)" srcset="images/Popcorn-medium.jpg">
+        <img src="images/Popcorn.jpg" alt="View Image" class="product-image">
+      </picture>
+      <span class="product-info">Popcorn – R20</span>
+    </li>
+
+    <!-- 3. Saralauche Flatcut -->
+    <li>
+      <strong>Saralauche Flavoured Flatcut</strong>
+      <picture>
+        <source media="(min-width: 1024px)" srcset="images/Flatcut1-large.jpg">
+        <source media="(min-width: 768px)" srcset="images/Flatcut1-medium.jpg">
+        <img src="images/Flatcut1.jpg" alt="View Image" class="product-image">
+      </picture>
+      <span class="product-info">Saralauche Flatcut – R20</span>
+    </li>
+
+    <!-- 4. Tomato Flatcut -->
+    <li>
+      <strong>Tomato Flavoured Flatcut</strong>
+      <picture>
+        <source media="(min-width: 1024px)" srcset="images/Flatcut2-large.jpg">
+        <source media="(min-width: 768px)" srcset="images/Flatcut2-medium.jpg">
+        <img src="images/Flatcut2.jpg" alt="View Image" class="product-image">
+      </picture>
+      <span class="product-info">Tomato Flatcut – R20</span>
+    </li>
+
+    <!-- 5. Caramel Dust -->
+    <li>
+      <strong>Caramel Dust</strong>
+      <picture>
+        <source media="(min-width: 1024px)" srcset="images/Carameldust-large.jpg">
+        <source media="(min-width: 768px)" srcset="images/Carameldust-medium.jpg">
+        <img src="images/Carameldust.jpg" alt="View Image" class="product-image">
+      </picture>
+      <span class="product-info">Caramel Dust – R20</span>
+    </li>
+
+    <!-- 6. Dry Wors -->
+    <li>
+      <strong>Dry Wors</strong>
+      <picture>
+        <source media="(min-width: 1024px)" srcset="images/DryWors-large.jpg">
+        <source media="(min-width: 768px)" srcset="images/DryWors-medium.jpg">
+        <img src="images/DryWors.jpg" alt="View Image" class="product-image">
+      </picture>
+      <span class="product-info">Dry Wors – R20</span>
+    </li>
+  </section>
+
+  <div class="query-block">
+    <p>Got questions about any product? <a href="contact.html">Contact us</a> or order directly on the <a href="orderpage.html">Order page</a>.</p>
+  </div>
+
+  <footer>
+    <p>© 2025 Office Bite Snacks. All rights reserved.</p>
+  </footer>
+
+  <!-- Lightbox JavaScript (click image → big view → click anywhere to close) -->
+  <script>
+    document.querySelectorAll('.product-image').forEach(img => {
+      img.onclick = function() {
+        const lightbox = document.createElement('div');
+        lightbox.className = 'lightbox';
+        lightbox.innerHTML = `
+          <span class="close">&times;</span>
+          <img src="${this.src}" alt="${this.alt}">
+        `;
+        document.body.appendChild(lightbox);
+        lightbox.style.display = 'flex';
+
+        lightbox.onclick = () => lightbox.remove();
+      };
+    });
+  </script>
+</body>
+</html>

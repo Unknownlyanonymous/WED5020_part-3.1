@@ -1,0 +1,187 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fff;
+  color: #333;
+  line-height: 1.6;
+  padding-bottom: 4rem;
+}
+
+/* Navigation */
+nav {
+  background-color: red;
+  padding: 1rem;
+  text-align: center;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 0.9rem;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+nav a:hover { text-decoration: underline; }
+
+/* Headers */
+header h1, h1, h2 {
+  color: red;
+  text-align: center;
+  margin: 1.5rem 0;
+  font-size: 2rem;
+}
+header { text-align: center; }
+
+/* Logo & Product Images */
+.logo, .product-image {
+  max-width: 100%;
+  height: auto;
+  border: 3px solid red;
+  border-radius: 10px;
+  margin: 1rem 0;
+  transition: transform 0.3s;
+}
+.product-image:hover { transform: scale(1.05); }
+.product-info {
+  display: block;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #333;
+  margin-top: 0.5rem;
+}
+
+/* Product Grid (About Us page) */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.8rem;
+  padding: 1.5rem;
+  justify-items: center;
+}
+.product-grid li {
+  background: #fff5f5;
+  border: 2px solid red;
+  border-radius: 12px;
+  padding: 1.2rem;
+  text-align: center;
+  width: 100%;
+  max-width: 350px;
+}
+
+/* Forms (Contact, Order, Review) */
+form {
+  max-width: 90%;
+  margin: 2rem auto;
+  padding: 2rem;
+  border: 3px solid red;
+  border-radius: 12px;
+  background-color: #fff5f5;
+}
+form div { margin-bottom: 1.2rem; }
+label {
+  display: block;
+  font-weight: bold;
+  color: red;
+  margin-bottom: 0.4rem;
+}
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 2px solid red;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: darkred;
+}
+
+/* Submit button */
+input[type="submit"] {
+  background-color: red;
+  color: white;
+  padding: 0.9rem 1.8rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+input[type="submit"]:hover {
+  background-color: darkred;
+}
+
+/* Error messages */
+.error {
+  color: #d00;
+  font-size: 0.95rem;
+  display: block;
+  margin-top: 5px;
+  min-height: 1.3em;
+}
+
+/* Total price field (order page) */
+#total {
+  font-weight: bold;
+  font-size: 1.4em;
+  color: red;
+  background: white;
+}
+
+/* Review page specific */
+.stars label {
+  display: block;
+  margin: 0.5rem 0;
+  cursor: pointer;
+  font-size: 1.8em;
+}
+.review-item {
+  background: #fff5f5;
+  border: 2px solid red;
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin: 1.2rem auto;
+  max-width: 90%;
+}
+.review-name { font-weight: bold; color: red; }
+.review-date { color: #666; font-size: 0.9em; }
+
+/* Query block (about us) */
+.query-block {
+  text-align: center;
+  padding: 1.5rem;
+  margin: 2rem auto;
+  max-width: 80%;
+  border: 2px solid red;
+  border-radius: 12px;
+  background: #fff0f0;
+}
+
+/* Footer */
+footer {
+  background-color: red;
+  color: white;
+  text-align: center;
+  padding: 1.2rem;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  nav a { font-size: 1rem; margin: 0 0.5rem; }
+  form { padding: 1.5rem; }
+  .product-grid { grid-template-columns: 1fr; }
+}

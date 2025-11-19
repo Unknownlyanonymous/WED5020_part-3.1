@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Reviews – Office Bite Snacks</title>
+  <meta name="description" content="Read what customers say about Office Bite Snacks. Leave your own review!">
+  <link rel="stylesheet" href="style.css">
+  <!-- Star rating CSS -->
+  <style>
+    .stars { font-size: 1.8em; color: gold; }
+    .review-item {
+      background: #fff5f5;
+      border: 2px solid red;
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin: 1rem 0;
+      max-width: 90%;
+    }
+    .review-name { font-weight: bold; color: red; }
+    .review-date { font-size: 0.9em; color: #666; margin-left: 10px; }
+    #reviewsList:empty::before {
+      content: "No reviews yet – be the first!";
+      color: #999;
+      font-style: italic;
+      display: block;
+      text-align: center;
+      padding: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Home</a> |
+    <a href="about-us.html">About Us</a> |
+    <a href="contact.html">Contact Us</a> |
+    <a href="orderpage.html">Order Snacks</a> |
+    <a href="Review.html">Customer Reviews</a>
+  </nav>
+
+  <header><h1>Customer Reviews</h1></header>
+
+  <section>
+    <form id="reviewForm" novalidate>
+      <div>
+        <label for="r_name">Your Name *</label>
+        <input type="text" id="r_name" required minlength="2">
+        <span class="error"></span>
+      </div>
+
+      <div>
+        <label>Your Rating *</label>
+        <div class="stars">
+          <label><input type="radio" name="rating" value="5" required> ★★★★★</label><br>
+          <label><input type="radio" name="rating" value="4"> ★★★★☆</label><br>
+          <label><input type="radio" name="rating" value="3"> ★★★☆☆</label><br>
+          <label><input type="radio" name="rating" value="2"> ★★☆☆☆</label><br>
+          <label><input type="radio" name="rating" value="1"> ★☆☆☆☆</label>
+        </div>
+        <span class="error"></span>
+      </div>
+
+      <div>
+        <label for="r_text">Your Review *</label>
+        <textarea id="r_text" rows="5" required minlength="10" placeholder="Tell us what you loved!"></textarea>
+        <span class="error"></span>
+      </div>
+
+      <div>
+        <input type="submit" value="Submit Review">
+      </div>
+
+      <div id="reviewMessage" style="margin-top:15px; font-weight:bold;"></div>
+    </form>
+
+    <h2 style="margin-top:3rem; text-align:center;">What Our Customers Say</h2>
+    <div id="reviewsList"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 Office Bite Snacks. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const reviewsList = document.getElementById("reviewsList");
+    const form = document.getElementById("reviewForm");
+
+    // Load saved reviews on page load
+    function loadReviews() {
+      const saved = JSON.parse(localStorage.getItem("officeBiteReviews") || "[]");
+      reviewsList.innerHTML = "";
+      saved.forEach(r => addReviewToPage(r));
+    }
+
+    // Add a review visually
+    function addReviewToPage(r) {
+      const div = document.createElement("div");
+      div.className = "review-item";
+      div.innerHTML = `
+        <div>
+          <span class="review-name">${r.name}</span>
+          <span class="review-date">${r.date}</span>
+        </div>
+        <div class="stars">${"★".repeat(r.rating) + "☆".repeat(5-r.rating)}</div>
+        <p style="margin-top:10px;">${r.text.replace(/\n/g, "<br>")}</p>
+      `;
+      reviewsList.appendChild(div);
+    }
+
+    // Save all reviews
+    function saveReviews(reviews) {
+      localStorage.setItem("officeBiteReviews", JSON.stringify(reviews));
+    }
+
+    // Form submit
+    form.onsubmit = function(e) {
+      e.preventDefault();
+      document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+      const name = document.getElementById("r_name").value.trim();
+      const rating = document.querySelector('input[name="rating"]:checked');
+      const text = document.getElementById("r_text").value.trim();
+
+      let valid = true;
+      if (name.length < 2) { document.querySelector("#r_name + .error").textContent = "Name too short"; valid = false; }
+      if (!rating) { document.querySelector(".stars + .error").textContent = "Please select a rating"; valid = false; }
+      if (text.length < 10) { document.querySelector("#r_text + .error").textContent = "Review too short"; valid = false; }
+
+      if (valid) {
+        const newReview = {
+          name,
+          rating: parseInt(rating.value),
+          text,
+          date: new Date().toLocaleDateString("en-ZA")
+        };
+
+        const all = JSON.parse(localStorage.getItem("officeBiteReviews") || "[]");
+        all.push(newReview);
+        saveReviews(all);
+        addReviewToPage(newReview);
+
+        document.getElementById("reviewMessage").innerHTML = '<span style="color:green;">Thank you! Your review has been added.</span>';
+        form.reset();
+        setTimeout(() => document.getElementById("reviewMessage").textContent = "", 5000);
+      }
+    };
+
+    // Load on start
+    loadReviews();
+  </script>
+</body>
+</html>

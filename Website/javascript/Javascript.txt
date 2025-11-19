@@ -1,0 +1,147 @@
+// main.js – shared by orderpage.html and contact.html
+function updateOrderTotal() {
+  const qty = parseInt(document.getElementById("quantity")?.value) || 0;
+  const totalField = document.getElementById("total");
+  if (totalField) totalField.value = qty * 20;
+}
+
+// Run when page loads
+document.addEventListener("DOMContentLoaded", function () {
+  // Order page total calculation
+  const qtyInput = document.getElementById("quantity");
+  const itemSelect = document.getElementById("item");
+  if (qtyInput || itemSelect) {
+    updateOrderTotal();
+    qtyInput?.addEventListener("input", updateOrderTotal);
+    itemSelect?.addEventListener("change", updateOrderTotal);
+  }
+
+  // Order form submission
+  const orderForm = document.getElementById("orderForm");
+  if (orderForm) {
+    orderForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+      let valid = true;
+      if (document.getElementById("name").value.trim().length < 2) {
+        document.querySelector("#name + .error").textContent = "Please enter your full name";
+        valid = false;
+      }
+      if (!document.getElementById("email").value.match(/^\S+@\S+\.\S+$/)) {
+        document.querySelector("#email + .error").textContent = "Valid email required";
+        valid = false;
+      }
+      if (!document.getElementById("item").value) {
+        document.querySelector("#item + .error").textContent = "Please select a snack";
+        valid = false;
+      }
+
+      if (valid) {
+        document.getElementById("orderMessage").innerHTML =
+          '<span style="color:green;">Order placed successfully! Total: R' + document.getElementById("total").value + '</span>';
+        orderForm.reset();
+        document.getElementById("total").value = "0";
+      }
+    });
+  }
+
+  // Contact form submission
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+      let valid = true;
+      if (document.getElementById("c_name").value.trim().length < 2) {
+        document.querySelector("#c_name + .error").textContent = "Name too short";
+        valid = false;
+      }
+      if (!document.getElementById("c_email").value.match(/^\S+@\S+\.\S+$/)) {
+        document.querySelector("#c_email + .error").textContent = "Valid email required";
+        valid = false;
+      }
+      if (!document.getElementById("message_type").value) {
+        document.querySelector("#message_type + .error").textContent = "Select message type";
+        valid = false;
+      }
+      if (document.getElementById("c_message").value.trim().length < 10) {
+        document.querySelector("#c_message + .error").textContent = "Message too short";
+        valid = false;
+      }
+
+      if (valid) {
+        document.getElementById("formMessage").innerHTML =
+          '<span style="color:green;">Thank you! Your message has been sent.</span>';
+        contactForm.reset();
+      }
+    });
+  }
+});
+
+
+// gallery.js – lightbox for about-us.html
+document.querySelectorAll('.product-image').forEach(img => {
+  img.style.cursor = "zoom-in";
+  img.onclick = function () {
+    const lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.innerHTML = `
+      <span class="close" style="position:absolute;top:20px;right:35px;color:white;font-size:50px;cursor:pointer;">×</span>
+      <img src="${this.src}" style="max-width:90%;max-height:90%;border:5px solid white;border-radius:10px;">
+    `;
+    document.body.appendChild(lightbox);
+    lightbox.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.9);display:flex;justify-content:center;align-items:center;z-index:999;";
+    lightbox.onclick = () => lightbox.remove();
+  };
+});
+
+
+// reviews.js – saves and displays reviews
+const reviewsList = document.getElementById("reviewsList");
+
+function loadReviews() {
+  const saved = JSON.parse(localStorage.getItem("officeBiteReviews") || "[]");
+  reviewsList.innerHTML = "";
+  saved.forEach(r => addReview(r));
+}
+
+function addReview(r) {
+  const div = document.createElement("div");
+  div.className = "review-item";
+  div.innerHTML = `
+    <div><span class="review-name">${r.name}</span> <span class="review-date">${r.date}</span></div>
+    <div class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div>
+    <p style="margin-top:10px;">${r.text.replace(/\n/g, "<br>")}</p>
+  `;
+  reviewsList.appendChild(div);
+}
+
+document.getElementById("reviewForm")?.addEventListener("submit", function (e) {
+  e.preventDefault();
+  document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+  const name = document.getElementById("r_name").value.trim();
+  const rating = document.querySelector('input[name="rating"]:checked');
+  const text = document.getElementById("r_text").value.trim();
+
+  if (name.length < 2 || !rating || text.length < 10) {
+    if (name.length < 2) document.querySelector("#r_name + .error").textContent = "Name too short";
+    if (!rating) document.querySelector(".stars + .error").textContent = "Select rating";
+    if (text.length < 10) document.querySelector("#r_text + .error").textContent = "Review too short";
+    return;
+  }
+
+  const newReview = { name, rating: + rating.value, text, date: new Date().toLocaleDateString("en-ZA") };
+  const all = JSON.parse(localStorage.getItem("officeBiteReviews") || "[]");
+  all.push(newReview);
+  localStorage.setItem("officeBiteReviews", JSON.stringify(all));
+  addReview(newReview);
+
+  document.getElementById("reviewMessage").innerHTML = '<span style="color:green;">Review added – thank you!</span>';
+  this.reset();
+  setTimeout(() => document.getElementById("reviewMessage").textContent = "", 5000);
+});
+
+loadReviews();
